@@ -98,18 +98,18 @@ export const NeighborBill = ({ results, config }) => {
             <div ref={containerRef} className="flex flex-col items-center space-y-8">
                 {/* Page 1: Summary */}
                 <div
-                    className="bill-page bg-white p-12 shadow-lg text-gray-900"
-                    style={{ minHeight: '297mm', width: '210mm', boxSizing: 'border-box' }}
+                    className="bill-page bg-white p-4 md:p-12 shadow-lg text-gray-900 w-full md:w-[210mm] mx-auto"
+                    style={{ minHeight: '297mm', boxSizing: 'border-box' }}
                 >
                     {/* Header */}
                     <div className="border-b border-gray-200 pb-6 mb-8">
-                        <div className="flex justify-between items-start">
+                        <div className="flex flex-col md:flex-row justify-between items-start gap-6">
                             <div>
-                                <h1 className="text-4xl font-bold text-gray-900 mb-2">{t('electricityBill')}</h1>
+                                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{t('electricityBill')}</h1>
                                 <p className="text-gray-500 text-lg">{new Date().toLocaleDateString()}</p>
                             </div>
-                            <div className="text-right">
-                                <h2 className="text-2xl font-semibold text-gray-800">{t('neighborBillTitle')}</h2>
+                            <div className="text-left md:text-right w-full md:w-auto">
+                                <h2 className="text-xl md:text-2xl font-semibold text-gray-800">{t('neighborBillTitle')}</h2>
                                 {(iban || paymentAddress) && (
                                     <div className="mt-4 text-sm text-gray-600 bg-gray-50 p-4 rounded-lg text-left">
                                         <p className="font-semibold mb-1">{t('paymentInfo')}</p>
@@ -134,7 +134,7 @@ export const NeighborBill = ({ results, config }) => {
                     {/* Summary Section */}
                     <div className="bg-gray-50 rounded-xl p-8 mb-10">
                         <h3 className="text-xl font-semibold mb-6 text-gray-700">{t('billSummary')}</h3>
-                        <div className="grid grid-cols-2 gap-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div>
                                 <p className="text-sm text-gray-500 uppercase tracking-wide mb-1">{t('totalConsumption')}</p>
                                 <p className="text-3xl font-bold text-gray-900">{formatEnergy(totals.neighborUsage)}</p>
@@ -234,8 +234,8 @@ export const NeighborBill = ({ results, config }) => {
 
                 {/* Page 2: Summary Chart */}
                 <div
-                    className="bill-page bg-white p-12 shadow-lg text-gray-900"
-                    style={{ minHeight: '297mm', width: '210mm', boxSizing: 'border-box' }}
+                    className="bill-page bg-white p-4 md:p-12 shadow-lg text-gray-900 w-full md:w-[210mm] mx-auto"
+                    style={{ minHeight: '297mm', boxSizing: 'border-box' }}
                 >
                     <div className="border-b border-gray-200 pb-6 mb-8">
                         <div className="flex justify-between items-center">
