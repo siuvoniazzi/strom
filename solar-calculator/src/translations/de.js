@@ -22,6 +22,12 @@ export const de = {
     ownerMeterLabel: 'Eigentümer-Verbrauchszähler',
     neighborMeterLabel: 'Nachbar-Verbrauchszähler',
     selectMeter: 'Zähler auswählen',
+    meterRentalLabel: 'Zählermiete',
+    processingFeeLabel: 'Bearbeitungsgebühr',
+    ibanLabel: 'IBAN (für Auszahlung)',
+    invalidIban: 'Ungültige IBAN',
+    selectAll: 'Alle auswählen',
+    deselectAll: 'Auswahl aufheben',
 
     // Info Messages
     dataLoadedSuccess: 'Daten erfolgreich geladen! Bitte konfigurieren Sie die Zähler und Preise unten, um die Ergebnisse zu sehen.',
@@ -67,10 +73,12 @@ export const de = {
 
     // Currency
     currency: 'CHF',
-    pulledFromGrid: 'Netzbezug',
+    pulledFromGrid: 'Netzbezug (Produzent)',
     cost: 'Kosten',
     netResult: 'Nettoergebnis',
     totalNeighborConsumption: 'Gesamtverbrauch Nachbar',
     dailyConsumptionSource: 'Tägliche Verbrauchsherkunft',
-    dailyCost: 'Tägliche Kosten'
+    dailyCost: 'Tägliche Kosten',
+    totalGridImport: 'Gesamtnetzbezug',
+    neighborGridImport: 'Netzbezug Nachbar'
 };

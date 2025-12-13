@@ -22,6 +22,12 @@ export const it = {
     ownerMeterLabel: 'Contatore Consumo Proprietario',
     neighborMeterLabel: 'Contatore Consumo Vicino',
     selectMeter: 'Seleziona Contatore',
+    meterRentalLabel: 'Noleggio Contatore',
+    processingFeeLabel: 'Costi di Gestione',
+    ibanLabel: 'IBAN (per il pagamento)',
+    invalidIban: 'IBAN non valido',
+    selectAll: 'Seleziona tutto',
+    deselectAll: 'Deseleziona tutto',
 
     // Info Messages
     dataLoadedSuccess: 'Dati caricati con successo! Configura i contatori e i prezzi qui sotto per vedere i risultati.',
@@ -67,10 +73,12 @@ export const it = {
 
     // Currency
     currency: 'CHF',
-    pulledFromGrid: 'Acquisto Rete',
+    pulledFromGrid: 'Acquisto Rete (Proprietario)',
     cost: 'Costo',
     netResult: 'Risultato Netto',
     totalNeighborConsumption: 'Consumo Totale Vicino',
     dailyConsumptionSource: 'Fonte di Consumo Giornaliero',
-    dailyCost: 'Costo Giornaliero'
+    dailyCost: 'Costo Giornaliero',
+    totalGridImport: 'Importazione Totale Rete',
+    neighborGridImport: 'Importazione Rete Vicino'
 };

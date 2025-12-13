@@ -3,13 +3,21 @@ import { useTranslation } from '../contexts/LanguageContext';
 
 export const ConfigurationForm = ({ availableMeters, onConfigChange }) => {
     const { t } = useTranslation();
-    const [config, setConfig] = useState({
-        priceA: 0.10, // Solar to Neighbor
-        priceB: 0.08, // Solar to Grid
-        priceC: 0.30, // Grid Price
-        productionMeter: '',
-        ownerMeter: '',
-        neighborMeter: ''
+    const [config, setConfig] = useState(() => {
+        const savedPrices = localStorage.getItem('solarShareConfig_prices');
+        const initialPrices = savedPrices ? JSON.parse(savedPrices) : {};
+
+        return {
+            priceA: initialPrices.priceA !== undefined ? initialPrices.priceA : 0.10, // Solar to Neighbor
+            priceB: initialPrices.priceB !== undefined ? initialPrices.priceB : 0.08, // Solar to Grid
+            priceC: initialPrices.priceC !== undefined ? initialPrices.priceC : 0.30, // Grid Price
+            meterRentalFee: initialPrices.meterRentalFee !== undefined ? initialPrices.meterRentalFee : 0.00,
+            processingFee: initialPrices.processingFee !== undefined ? initialPrices.processingFee : 0.00,
+            iban: initialPrices.iban || '',
+            productionMeter: '',
+            ownerMeter: '',
+            neighborMeter: ''
+        };
     });
 
     useEffect(() => {
@@ -69,11 +77,56 @@ export const ConfigurationForm = ({ availableMeters, onConfigChange }) => {
         onConfigChange(config);
     }, [config, onConfigChange]);
 
+    // Persist prices to localStorage
+    useEffect(() => {
+        const pricesToSave = {
+            priceA: config.priceA,
+            priceB: config.priceB,
+            priceC: config.priceC,
+            meterRentalFee: config.meterRentalFee,
+            processingFee: config.processingFee,
+            iban: config.iban
+        };
+        localStorage.setItem('solarShareConfig_prices', JSON.stringify(pricesToSave));
+    }, [config.priceA, config.priceB, config.priceC, config.meterRentalFee, config.processingFee, config.iban]);
+
+    const isValidIBAN = (iban) => {
+        if (!iban) return true; // allow empty
+        // Remove spaces and uppercase
+        const s = iban.replace(/[\s]+/g, '').toUpperCase();
+
+        // Minimal length check (Country Code + Check Digits + Bank Code + Account) - usually > 15
+        if (s.length < 15 || s.length > 34) return false;
+
+        // Move the first 4 characters to the end
+        const moved = s.substring(4) + s.substring(0, 4);
+
+        // Replace letters with numbers (A=10, B=11, ..., Z=35)
+        let numeric = '';
+        for (let i = 0; i < moved.length; i++) {
+            const code = moved.charCodeAt(i);
+            if (code >= 65 && code <= 90) {
+                numeric += (code - 55).toString();
+            } else if (code >= 48 && code <= 57) {
+                numeric += moved[i];
+            } else {
+                return false; // Invalid character
+            }
+        }
+
+        // Modulo 97 check
+        try {
+            return BigInt(numeric) % 97n === 1n;
+        } catch (e) {
+            return false;
+        }
+    };
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         setConfig(prev => ({
             ...prev,
-            [name]: name.startsWith('price') ? parseFloat(value) : value
+            [name]: (name.startsWith('price') || name.endsWith('Fee')) ? parseFloat(value) : value
         }));
     };
 
@@ -148,6 +201,62 @@ export const ConfigurationForm = ({ availableMeters, onConfigChange }) => {
                             <span className="text-gray-500 sm:text-sm">{t('currency')}</span>
                         </div>
                     </div>
+                </div>
+
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{t('meterRentalLabel')}</label>
+                    <div className="relative rounded-md shadow-sm">
+                        <input
+                            type="number"
+                            name="meterRentalFee"
+                            step="0.01"
+                            value={config.meterRentalFee}
+                            onChange={handleChange}
+                            className="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2 border"
+                        />
+                        <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+                            <span className="text-gray-500 sm:text-sm">{t('currency')}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{t('processingFeeLabel')}</label>
+                    <div className="relative rounded-md shadow-sm">
+                        <input
+                            type="number"
+                            name="processingFee"
+                            step="0.01"
+                            value={config.processingFee}
+                            onChange={handleChange}
+                            className="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2 border"
+                        />
+                        <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+                            <span className="text-gray-500 sm:text-sm">{t('currency')}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="md:col-span-3">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{t('ibanLabel')}</label>
+                    <div className="relative rounded-md shadow-sm">
+                        <input
+                            type="text"
+                            name="iban"
+                            value={config.iban}
+                            onChange={handleChange}
+                            className={`block w-full rounded-md pl-3 pr-3 focus:ring-blue-500 sm:text-sm py-2 border ${config.iban && !isValidIBAN(config.iban)
+                                    ? 'border-red-300 text-red-900 focus:border-red-500'
+                                    : 'border-gray-300 focus:border-blue-500'
+                                }`}
+                            placeholder="CH..."
+                        />
+                    </div>
+                    {config.iban && !isValidIBAN(config.iban) && (
+                        <p className="mt-1 text-sm text-red-600">
+                            {t('invalidIban')}
+                        </p>
+                    )}
                 </div>
             </div>
 

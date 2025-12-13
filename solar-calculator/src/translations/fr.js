@@ -22,6 +22,12 @@ export const fr = {
     ownerMeterLabel: 'Compteur de Consommation Propriétaire',
     neighborMeterLabel: 'Compteur de Consommation Voisin',
     selectMeter: 'Sélectionner le Compteur',
+    meterRentalLabel: 'Location du Compteur',
+    processingFeeLabel: 'Frais de Traitement',
+    ibanLabel: 'IBAN (pour le paiement)',
+    invalidIban: 'IBAN Invalide',
+    selectAll: 'Tout sélectionner',
+    deselectAll: 'Tout désélectionner',
 
     // Info Messages
     dataLoadedSuccess: 'Données chargées avec succès ! Veuillez configurer les compteurs et les prix ci-dessous pour voir les résultats.',
@@ -67,10 +73,12 @@ export const fr = {
 
     // Currency
     currency: 'CHF',
-    pulledFromGrid: 'Achat Réseau',
+    pulledFromGrid: 'Importation Réseau (Propriétaire)',
     cost: 'Coût',
     netResult: 'Résultat Net',
     totalNeighborConsumption: 'Consommation Totale Voisin',
     dailyConsumptionSource: 'Source de Consommation Quotidienne',
-    dailyCost: 'Coût Quotidien'
+    dailyCost: 'Coût Quotidien',
+    totalGridImport: 'Importation Réseau Totale',
+    neighborGridImport: 'Importation Réseau Voisin'
 };

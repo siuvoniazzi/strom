@@ -35,12 +35,6 @@ export const Dashboard = ({ results }) => {
                     subtext={t('totalSolarGenerated')}
                 />
                 <SummaryCard
-                    title={t('pulledFromGrid')}
-                    value={formatEnergy(totals.boughtFromGridOwner)}
-                    icon={<ArrowDown className="w-6 h-6 text-red-500" />}
-                    subtext={`${t('cost')}: ${formatCurrency(totals.costOwner)}`}
-                />
-                <SummaryCard
                     title={t('soldToNeighbor')}
                     value={formatEnergy(totals.soldToNeighbor)}
                     icon={<Users className="w-6 h-6 text-blue-500" />}
@@ -57,6 +51,25 @@ export const Dashboard = ({ results }) => {
                     value={formatCurrency(totals.revenue)}
                     icon={<DollarSign className="w-6 h-6 text-emerald-600" />}
                     subtext={t('totalEarnings')}
+                />
+
+                <SummaryCard
+                    title={t('totalGridImport')}
+                    value={formatEnergy(totals.boughtFromGridOwner + totals.boughtFromGridNeighbor)}
+                    icon={<ArrowDown className="w-6 h-6 text-purple-600" />}
+                    subtext={t('gridEnergy')}
+                />
+                <SummaryCard
+                    title={t('pulledFromGrid')}
+                    value={formatEnergy(totals.boughtFromGridOwner)}
+                    icon={<ArrowDown className="w-6 h-6 text-red-500" />}
+                    subtext={`${t('cost')}: ${formatCurrency(totals.costOwner)}`}
+                />
+                <SummaryCard
+                    title={t('neighborGridImport')}
+                    value={formatEnergy(totals.boughtFromGridNeighbor)}
+                    icon={<ArrowDown className="w-6 h-6 text-indigo-500" />}
+                    subtext={`${t('cost')}: ${formatCurrency(totals.costNeighbor - totals.revenueFromNeighbor)}`}
                 />
                 <SummaryCard
                     title={t('totalNeighborConsumption')}

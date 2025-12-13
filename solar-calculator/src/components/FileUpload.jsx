@@ -10,16 +10,13 @@ export const FileUpload = ({ onDataLoaded }) => {
         if (files.length === 0) return;
 
         try {
-            const promises = files.map(file => parseCSV(file));
+            const promises = files.map(async file => ({
+                name: file.name,
+                data: await parseCSV(file)
+            }));
+
             const results = await Promise.all(promises);
-
-            const mergedData = mergeParsedData(results);
-
-            const fileName = files.length === 1
-                ? files[0].name
-                : `${files.length} ${t('filesLoaded')}`;
-
-            onDataLoaded(mergedData, fileName);
+            onDataLoaded(results);
         } catch (error) {
             console.error("Error parsing file:", error);
             alert(t('uploadError'));

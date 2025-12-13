@@ -22,6 +22,12 @@ export const en = {
     ownerMeterLabel: 'Owner Consumption Meter',
     neighborMeterLabel: 'Neighbor Consumption Meter',
     selectMeter: 'Select Meter',
+    meterRentalLabel: 'Meter Rental Fee',
+    processingFeeLabel: 'Processing Fee',
+    ibanLabel: 'IBAN (for payout)',
+    invalidIban: 'Invalid IBAN',
+    selectAll: 'Select All',
+    deselectAll: 'Deselect All',
 
     // Info Messages
     dataLoadedSuccess: 'Data loaded successfully! Please configure the meters and prices below to see the results.',
@@ -67,10 +73,12 @@ export const en = {
 
     // Currency
     currency: 'CHF',
-    pulledFromGrid: 'Grid Purchase',
+    pulledFromGrid: 'Grid Import (Owner)',
     cost: 'Cost',
     netResult: 'Net Result',
     totalNeighborConsumption: 'Total Neighbor Consumption',
     dailyConsumptionSource: 'Daily Consumption Source',
-    dailyCost: 'Daily Cost'
+    dailyCost: 'Daily Cost',
+    totalGridImport: 'Total Grid Import',
+    neighborGridImport: 'Neighbor Grid Import'
 };
