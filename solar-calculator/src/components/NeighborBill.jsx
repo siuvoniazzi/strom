@@ -46,17 +46,18 @@ export const NeighborBill = ({ results, config }) => {
             }
 
             const canvas = await html2canvas(page, {
-                scale: 2,
+                scale: 2.5, // High resolution to prevent pixelation
                 logging: false,
                 useCORS: true,
                 backgroundColor: '#ffffff'
             });
 
-            const imgData = canvas.toDataURL('image/png');
+            // Use JPEG with high quality
+            const imgData = canvas.toDataURL('image/jpeg', 0.9);
             const imgWidth = 210; // A4 width in mm
             const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
-            pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+            pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
         }
 
         pdf.save(`neighbor-bill-${new Date().toISOString().split('T')[0]}.pdf`);
