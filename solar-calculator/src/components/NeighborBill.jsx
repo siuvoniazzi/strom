@@ -49,7 +49,8 @@ export const NeighborBill = ({ results, config }) => {
                 scale: 2.5, // High resolution to prevent pixelation
                 logging: false,
                 useCORS: true,
-                backgroundColor: '#ffffff'
+                backgroundColor: '#ffffff',
+                windowWidth: 1200 // Force desktop width to ensure A4 layout (md: styles)
             });
 
             // Use JPEG with high quality
