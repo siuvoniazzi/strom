@@ -52,6 +52,12 @@ export const Dashboard = ({ results }) => {
                     icon={<DollarSign className="w-6 h-6 text-emerald-600" />}
                     subtext={t('totalEarnings')}
                 />
+                <SummaryCard
+                    title={t('addedValueFromNeighbor')}
+                    value={formatCurrency(totals.addedValueFromNeighbor)}
+                    icon={<DollarSign className="w-6 h-6 text-emerald-500" />}
+                    subtext={t('savings')} // Or similar
+                />
 
                 <SummaryCard
                     title={t('totalGridImport')}

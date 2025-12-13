@@ -42,6 +42,7 @@ export const en = {
     totalRevenue: 'Total Revenue',
     totalEarnings: 'Total earnings from sales',
     revenue: 'Revenue',
+    addedValueFromNeighbor: 'Additional Earnings (vs Grid)',
 
     // Dashboard - Charts
     dailyProductionDistribution: 'Daily Production Distribution',

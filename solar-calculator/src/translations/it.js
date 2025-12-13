@@ -42,6 +42,7 @@ export const it = {
     totalRevenue: 'Ricavi Totali',
     totalEarnings: 'Guadagni totali dalle vendite',
     revenue: 'Ricavi',
+    addedValueFromNeighbor: 'Guadagno agg. (vs Rete)',
 
     // Dashboard - Charts
     dailyProductionDistribution: 'Distribuzione della Produzione Giornaliera',

@@ -42,6 +42,7 @@ export const de = {
     totalRevenue: 'Gesamteinnahmen',
     totalEarnings: 'Gesamteinnahmen aus Verkäufen',
     revenue: 'Einnahmen',
+    addedValueFromNeighbor: 'Mehrertrag durch Nachbarverkauf',
 
     // Dashboard - Charts
     dailyProductionDistribution: 'Tägliche Produktionsverteilung',

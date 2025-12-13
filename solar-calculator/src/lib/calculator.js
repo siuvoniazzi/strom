@@ -133,6 +133,7 @@ export const calculateSolarStats = (data, config) => {
             savings: results.reduce((acc, curr) => acc + curr.savings, 0),
             costOwner: results.reduce((acc, curr) => acc + curr.costOwner, 0),
             costNeighbor: results.reduce((acc, curr) => acc + curr.costNeighbor, 0),
+            addedValueFromNeighbor: results.reduce((acc, curr) => acc + (curr.soldToNeighbor * (config.priceA - config.priceB)), 0),
         }
     };
 };
