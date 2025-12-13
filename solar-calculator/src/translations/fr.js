@@ -60,7 +60,7 @@ export const fr = {
     // Neighbor Bill
     downloadPdf: 'Télécharger PDF',
     electricityBill: 'Facture d\'Électricité',
-    neighborBillTitle: 'Relevé Voisin',
+    neighborBillTitle: 'Décompte',
     billSummary: 'Résumé de la Facture',
     totalConsumption: 'Consommation Totale',
     totalCost: 'Coût Total',

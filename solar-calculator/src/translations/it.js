@@ -60,7 +60,7 @@ export const it = {
     // Neighbor Bill
     downloadPdf: 'Scarica PDF',
     electricityBill: 'Bolletta Elettrica',
-    neighborBillTitle: 'Rendiconto Vicino',
+    neighborBillTitle: 'Rendiconto',
     billSummary: 'Riepilogo Bolletta',
     totalConsumption: 'Consumo Totale',
     totalCost: 'Costo Totale',
