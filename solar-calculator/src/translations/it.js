@@ -26,6 +26,7 @@ export const it = {
     processingFeeLabel: 'Costi di Gestione',
     ibanLabel: 'IBAN (per il pagamento)',
     invalidIban: 'IBAN non valido',
+    paymentAddressLabel: 'Indirizzo di Pagamento',
     selectAll: 'Seleziona tutto',
     deselectAll: 'Deseleziona tutto',
 

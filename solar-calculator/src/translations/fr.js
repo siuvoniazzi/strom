@@ -26,6 +26,7 @@ export const fr = {
     processingFeeLabel: 'Frais de Traitement',
     ibanLabel: 'IBAN (pour le paiement)',
     invalidIban: 'IBAN Invalide',
+    paymentAddressLabel: 'Adresse de Paiement',
     selectAll: 'Tout sélectionner',
     deselectAll: 'Tout désélectionner',
 
@@ -70,6 +71,10 @@ export const fr = {
     viewDashboard: 'Tableau de Bord',
     viewNeighborBill: 'Facture Voisin',
     page: 'Page',
+    paymentInfo: 'Informations de paiement',
+    recipient: 'Bénéficiaire',
+    savingsMessage: 'Grâce à l\'énergie solaire, vous avez économisé :',
+    consumptionOverview: 'Aperçu de la Consommation',
 
     // Currency
     currency: 'CHF',

@@ -4,6 +4,7 @@ import { Download, User, Zap, Sun } from 'lucide-react';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { CustomBarLabel } from './CustomBarLabel';
 
 export const NeighborBill = ({ results, config }) => {
     const { t } = useTranslation();
@@ -11,7 +12,15 @@ export const NeighborBill = ({ results, config }) => {
 
     if (!results) return null;
 
-    const { totals, daily } = results;
+    const { totals } = results;
+    const {
+        priceA,
+        priceC,
+        meterRentalFee = 0,
+        processingFee = 0,
+        iban,
+        paymentAddress
+    } = config;
 
     const formatCurrency = (val) => `${t('currency')} ${(val || 0).toFixed(2)}`;
     const formatPriceRate = (val) => `${t('currency')} ${(val || 0).toFixed(4)}`;
@@ -53,9 +62,26 @@ export const NeighborBill = ({ results, config }) => {
         pdf.save(`neighbor-bill-${new Date().toISOString().split('T')[0]}.pdf`);
     };
 
-    const totalCost = totals.costNeighbor;
-    const solarCost = totals.soldToNeighbor * config.priceA;
-    const gridCost = totals.boughtFromGridNeighbor * config.priceC;
+    const solarCost = totals.soldToNeighbor * priceA;
+    // Calculate consistent grid usage: Total - Solar
+    const consistentGridUsage = totals.neighborUsage - totals.soldToNeighbor;
+    const gridCost = consistentGridUsage * priceC;
+    const energyCost = solarCost + gridCost;
+    const totalCost = energyCost + meterRentalFee + processingFee;
+
+    // Savings: (Grid Price - Solar Price) * Solar Consumed
+    // Be careful if Grid Price < Solar Price (unlikely but possible), savings would be negative. 
+    // Usually savings implicitly means "compared to if I bought everything from grid".
+    const savings = totals.soldToNeighbor * (priceC - priceA);
+
+    const summaryData = [
+        {
+            name: t('totalConsumption'),
+            solar: totals.soldToNeighbor,
+            grid: consistentGridUsage,
+            total: totals.neighborUsage
+        }
+    ];
 
     return (
         <div className="space-y-6">
@@ -84,6 +110,23 @@ export const NeighborBill = ({ results, config }) => {
                             </div>
                             <div className="text-right">
                                 <h2 className="text-2xl font-semibold text-gray-800">{t('neighborBillTitle')}</h2>
+                                {(iban || paymentAddress) && (
+                                    <div className="mt-4 text-sm text-gray-600 bg-gray-50 p-4 rounded-lg text-left">
+                                        <p className="font-semibold mb-1">{t('paymentInfo')}</p>
+                                        {paymentAddress && (
+                                            <div className="mb-2">
+                                                <span className="text-gray-500 block text-xs uppercase">{t('recipient')}</span>
+                                                <span className="whitespace-pre-wrap">{paymentAddress}</span>
+                                            </div>
+                                        )}
+                                        {iban && (
+                                            <div>
+                                                <span className="text-gray-500 block text-xs uppercase">IBAN</span>
+                                                <span className="font-mono">{iban}</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -104,40 +147,81 @@ export const NeighborBill = ({ results, config }) => {
                     </div>
 
                     {/* Detailed Breakdown */}
-                    <div className="space-y-6 mb-12">
-                        <h3 className="text-xl font-semibold text-gray-700">{t('costBreakdown')}</h3>
+                    <div className="space-y-4 mb-12">
+                        <h3 className="text-xl font-semibold text-gray-700 mb-4">{t('costBreakdown')}</h3>
 
                         {/* Solar Component */}
-                        <div className="flex items-center justify-between p-6 border border-gray-200 rounded-xl">
-                            <div className="flex items-center space-x-5">
-                                <div className="p-3 bg-yellow-100 rounded-full">
-                                    <Sun className="w-8 h-8 text-yellow-600" />
+                        <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center space-x-4">
+                                <div className="p-2 bg-yellow-100 rounded-full">
+                                    <Sun className="w-6 h-6 text-yellow-600" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-lg text-gray-900">{t('solarEnergy')}</p>
-                                    <p className="text-gray-500">
-                                        {formatEnergy(totals.soldToNeighbor)} @ {formatPriceRate(Number(config.priceA))} / kWh
+                                    <p className="font-medium text-gray-900">{t('solarEnergy')}</p>
+                                    <p className="text-sm text-gray-500">
+                                        {formatEnergy(totals.soldToNeighbor)} @ {formatPriceRate(Number(priceA))} / kWh
                                     </p>
                                 </div>
                             </div>
-                            <p className="text-xl font-bold text-gray-900">{formatCurrency(solarCost)}</p>
+                            <p className="font-bold text-gray-900">{formatCurrency(solarCost)}</p>
                         </div>
 
                         {/* Grid Component */}
-                        <div className="flex items-center justify-between p-6 border border-gray-200 rounded-xl">
-                            <div className="flex items-center space-x-5">
-                                <div className="p-3 bg-gray-100 rounded-full">
-                                    <Zap className="w-8 h-8 text-gray-600" />
+                        <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center space-x-4">
+                                <div className="p-2 bg-gray-100 rounded-full">
+                                    <Zap className="w-6 h-6 text-gray-600" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-lg text-gray-900">{t('gridEnergy')}</p>
-                                    <p className="text-gray-500">
-                                        {formatEnergy(totals.boughtFromGridNeighbor)} @ {formatPriceRate(Number(config.priceC))} / kWh
+                                    <p className="font-medium text-gray-900">{t('gridEnergy')}</p>
+                                    <p className="text-sm text-gray-500">
+                                        {formatEnergy(consistentGridUsage)} @ {formatPriceRate(Number(priceC))} / kWh
                                     </p>
                                 </div>
                             </div>
-                            <p className="text-xl font-bold text-gray-900">{formatCurrency(gridCost)}</p>
+                            <p className="font-bold text-gray-900">{formatCurrency(gridCost)}</p>
                         </div>
+
+                        {/* Fees */}
+                        {(meterRentalFee > 0 || processingFee > 0) && (
+                            <>
+                                {meterRentalFee > 0 && (
+                                    <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg bg-gray-50">
+                                        <div className="flex items-center space-x-4">
+                                            <div>
+                                                <p className="font-medium text-gray-900">{t('meterRentalLabel')}</p>
+                                            </div>
+                                        </div>
+                                        <p className="font-bold text-gray-900">{formatCurrency(meterRentalFee)}</p>
+                                    </div>
+                                )}
+                                {processingFee > 0 && (
+                                    <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg bg-gray-50">
+                                        <div className="flex items-center space-x-4">
+                                            <div>
+                                                <p className="font-medium text-gray-900">{t('processingFeeLabel')}</p>
+                                            </div>
+                                        </div>
+                                        <p className="font-bold text-gray-900">{formatCurrency(processingFee)}</p>
+                                    </div>
+                                )}
+                            </>
+                        )}
+
+                        {/* Total Line */}
+                        <div className="flex items-center justify-between p-4 bg-gray-900 rounded-lg mt-4 text-white">
+                            <p className="font-bold text-lg">{t('totalCost')}</p>
+                            <p className="font-bold text-lg">{formatCurrency(totalCost)}</p>
+                        </div>
+
+                        {/* Savings Highlight */}
+                        {savings > 0 && (
+                            <div className="mt-8 p-4 bg-green-50 border border-green-200 rounded-lg text-center">
+                                <p className="text-green-800 font-medium">
+                                    {t('savingsMessage')} <span className="font-bold text-xl ml-2">{formatCurrency(savings)}</span>
+                                </p>
+                            </div>
+                        )}
                     </div>
 
                     {/* Footer */}
@@ -148,48 +232,48 @@ export const NeighborBill = ({ results, config }) => {
                     </div>
                 </div>
 
-                {/* Page 2: Detailed Breakdown */}
+                {/* Page 2: Summary Chart */}
                 <div
                     className="bill-page bg-white p-12 shadow-lg text-gray-900"
                     style={{ minHeight: '297mm', width: '210mm', boxSizing: 'border-box' }}
                 >
                     <div className="border-b border-gray-200 pb-6 mb-8">
                         <div className="flex justify-between items-center">
-                            <h2 className="text-2xl font-bold text-gray-900">{t('dailyBreakdown')}</h2>
+                            <h2 className="text-2xl font-bold text-gray-900">{t('consumptionOverview')}</h2>
                             <span className="text-gray-500">{t('neighborBillTitle')} - {t('page')} 2</span>
                         </div>
                     </div>
 
                     <div className="space-y-12">
-                        {/* Chart 1: Consumption Source */}
+                        {/* Chart: Total Consumption Source */}
                         <div className="h-96">
-                            <h3 className="text-lg font-semibold mb-4 text-gray-700">{t('dailyConsumptionSource')}</h3>
+                            <h3 className="text-lg font-semibold mb-4 text-gray-700">{t('totalConsumption')}</h3>
                             <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={daily}>
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="date" />
-                                    <YAxis label={{ value: 'kWh', angle: -90, position: 'insideLeft' }} />
+                                <BarChart data={summaryData} barSize={80}>
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                                    <XAxis dataKey="name" />
+                                    <YAxis />
                                     <Tooltip formatter={(value) => `${(value || 0).toFixed(3)} kWh`} />
                                     <Legend />
-                                    <Bar dataKey="soldToNeighbor" stackId="a" name={t('solarEnergy')} fill="#fbbf24" />
-                                    <Bar dataKey="boughtFromGridNeighbor" stackId="a" name={t('gridEnergy')} fill="#9ca3af" />
+                                    <Bar
+                                        dataKey="grid"
+                                        stackId="a"
+                                        name={t('gridEnergy')}
+                                        fill="#9ca3af"
+                                        label={<CustomBarLabel customValue={consistentGridUsage} />}
+                                    />
+                                    <Bar
+                                        dataKey="solar"
+                                        stackId="a"
+                                        name={t('solarEnergy')}
+                                        fill="#fbbf24"
+                                        label={<CustomBarLabel customValue={totals.soldToNeighbor} />}
+                                    />
                                 </BarChart>
                             </ResponsiveContainer>
-                        </div>
-
-                        {/* Chart 2: Daily Cost */}
-                        <div className="h-96">
-                            <h3 className="text-lg font-semibold mb-4 text-gray-700">{t('dailyCost')}</h3>
-                            <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={daily}>
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="date" />
-                                    <YAxis label={{ value: t('currency'), angle: -90, position: 'insideLeft' }} />
-                                    <Tooltip formatter={(value) => formatCurrency(value)} />
-                                    <Legend />
-                                    <Bar dataKey="costNeighbor" name={t('totalCost')} fill="#2563eb" />
-                                </BarChart>
-                            </ResponsiveContainer>
+                            <div className="text-center mt-4">
+                                <p className="text-sm text-gray-500">{t('totalConsumption')}: {formatEnergy(totals.neighborUsage)}</p>
+                            </div>
                         </div>
                     </div>
                 </div>

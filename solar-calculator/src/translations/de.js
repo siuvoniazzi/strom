@@ -26,6 +26,7 @@ export const de = {
     processingFeeLabel: 'Bearbeitungsgebühr',
     ibanLabel: 'IBAN (für Auszahlung)',
     invalidIban: 'Ungültige IBAN',
+    paymentAddressLabel: 'Zahlungsadresse',
     selectAll: 'Alle auswählen',
     deselectAll: 'Auswahl aufheben',
 
@@ -70,6 +71,10 @@ export const de = {
     viewDashboard: 'Dashboard',
     viewNeighborBill: 'Rechnung Nachbar',
     page: 'Seite',
+    paymentInfo: 'Zahlungsinformationen',
+    recipient: 'Empfänger',
+    savingsMessage: 'Durch den Bezug von Solarstrom haben Sie gespart:',
+    consumptionOverview: 'Verbrauchsübersicht',
 
     // Currency
     currency: 'CHF',

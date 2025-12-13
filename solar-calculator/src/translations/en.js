@@ -26,6 +26,7 @@ export const en = {
     processingFeeLabel: 'Processing Fee',
     ibanLabel: 'IBAN (for payout)',
     invalidIban: 'Invalid IBAN',
+    paymentAddressLabel: 'Payment Address',
     selectAll: 'Select All',
     deselectAll: 'Deselect All',
 

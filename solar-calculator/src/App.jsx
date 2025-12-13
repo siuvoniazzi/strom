@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { FileManagement } from './components/FileManagement';
 import { ConfigurationForm } from './components/ConfigurationForm';
 import { Dashboard } from './components/Dashboard';
@@ -37,10 +37,10 @@ function App() {
         return calculateSolarStats(data, config);
     }, [parsedData, config]);
 
-    const handleDataChange = (data, info) => {
+    const handleDataChange = useCallback((data, info) => {
         setParsedData(data && Object.keys(data).length > 0 ? data : null);
         setFileName(info);
-    };
+    }, []);
 
     return (
         <div className="min-h-screen bg-gray-100 font-sans text-gray-900">

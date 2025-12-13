@@ -14,6 +14,7 @@ export const ConfigurationForm = ({ availableMeters, onConfigChange }) => {
             meterRentalFee: initialPrices.meterRentalFee !== undefined ? initialPrices.meterRentalFee : 0.00,
             processingFee: initialPrices.processingFee !== undefined ? initialPrices.processingFee : 0.00,
             iban: initialPrices.iban || '',
+            paymentAddress: initialPrices.paymentAddress || '',
             productionMeter: '',
             ownerMeter: '',
             neighborMeter: ''
@@ -85,10 +86,11 @@ export const ConfigurationForm = ({ availableMeters, onConfigChange }) => {
             priceC: config.priceC,
             meterRentalFee: config.meterRentalFee,
             processingFee: config.processingFee,
-            iban: config.iban
+            iban: config.iban,
+            paymentAddress: config.paymentAddress
         };
         localStorage.setItem('solarShareConfig_prices', JSON.stringify(pricesToSave));
-    }, [config.priceA, config.priceB, config.priceC, config.meterRentalFee, config.processingFee, config.iban]);
+    }, [config.priceA, config.priceB, config.priceC, config.meterRentalFee, config.processingFee, config.iban, config.paymentAddress]);
 
     const isValidIBAN = (iban) => {
         if (!iban) return true; // allow empty
@@ -246,8 +248,8 @@ export const ConfigurationForm = ({ availableMeters, onConfigChange }) => {
                             value={config.iban}
                             onChange={handleChange}
                             className={`block w-full rounded-md pl-3 pr-3 focus:ring-blue-500 sm:text-sm py-2 border ${config.iban && !isValidIBAN(config.iban)
-                                    ? 'border-red-300 text-red-900 focus:border-red-500'
-                                    : 'border-gray-300 focus:border-blue-500'
+                                ? 'border-red-300 text-red-900 focus:border-red-500'
+                                : 'border-gray-300 focus:border-blue-500'
                                 }`}
                             placeholder="CH..."
                         />
@@ -257,6 +259,18 @@ export const ConfigurationForm = ({ availableMeters, onConfigChange }) => {
                             {t('invalidIban')}
                         </p>
                     )}
+                </div>
+
+                <div className="md:col-span-3">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{t('paymentAddressLabel')}</label>
+                    <textarea
+                        name="paymentAddress"
+                        value={config.paymentAddress}
+                        onChange={handleChange}
+                        className="block w-full rounded-md border-gray-300 focus:border-blue-500 focus:ring-blue-500 sm:text-sm py-2 border"
+                        rows="3"
+                        placeholder="Name, Straße, PLZ Ort"
+                    />
                 </div>
             </div>
 
