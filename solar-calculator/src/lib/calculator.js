@@ -52,10 +52,12 @@ export const calculateSolarStats = (data, config) => {
             costNeighbor: 0
         };
 
-        for (let i = 0; i < 96; i++) {
-            const p = prodDay[i];
-            const o = ownerDay[i];
-            const n = neighborDay[i];
+        const maxLen = Math.max(prodDay.length, ownerDay.length, neighborDay.length);
+
+        for (let i = 0; i < maxLen; i++) {
+            const p = prodDay[i] || 0;
+            const o = ownerDay[i] || 0;
+            const n = neighborDay[i] || 0;
 
             dailyStats.production += p;
             dailyStats.ownerUsage += o;
